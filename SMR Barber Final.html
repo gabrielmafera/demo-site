@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SMR Barber - Professional Cuts in Semir</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f29e0c",
+                        "background-light": "#fafaf9",
+                        "background-dark": "#191918",
+                        "stone-beige": "#e9e7e1",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .calendar-day {
+            transition: all 0.2s;
+        }
+        .calendar-day:hover:not(.disabled) {
+            transform: scale(1.05);
+        }
+        .time-slot {
+            transition: all 0.2s;
+        }
+        .time-slot:hover:not(.booked) {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#191918] dark:text-[#fafaf9] overflow-x-hidden">
+
+<!-- Sticky Nav -->
+<header class="sticky top-0 z-50 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-stone-beige dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-3xl">content_cut</span>
+            <h2 class="font-serif text-xl font-black tracking-tight dark:text-white uppercase">SMR Barber</h2>
+        </div>
+        <nav class="hidden md:flex items-center gap-10">
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="#services">Services</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="#about">About</a>
+            <a class="text-sm font-semibold hover:text-primary transition-colors" href="#booking">Book Now</a>
+            <a class="bg-primary hover:bg-primary/90 text-[#191918] px-6 py-2.5 rounded-lg text-sm font-bold tracking-wide transition-all uppercase" href="#booking">
+                BOOK APPOINTMENT
+            </a>
+        </nav>
+        <button class="md:hidden material-symbols-outlined">menu</button>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative w-full h-[85vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center z-0" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAbLVy70Vf3EURtIbRAZYqwyXUzPbtildt_33fnpd2MYfblDfVdbksXIl7rmtRhdIUcMkCRpXMHLyvrNAYLeaSpHqc935-WebNwAsK8zYGsuJNjng7SYJYq6G-rjpgG6yY2gjBuO0Gh6pTsBLYgDHLSoHHiGAOndNuP98uLz9huMClp8EElKnDQVKEjtoI1MUxcYFUR7EDbWZpydjtuP9phpNxGpik5EMwEPjqSLl4GEWANj1VYh2HUVW67AJSug1sKcGFJNvG8dwWE');">
+    </div>
+    <div class="relative z-10 text-center px-6 max-w-4xl">
+        <h1 class="font-serif text-white text-5xl md:text-7xl font-black leading-tight mb-6">
+            Precision Cuts & Modern Style in Semir
+        </h1>
+        <p class="text-white/90 text-lg md:text-xl font-normal mb-10 max-w-2xl mx-auto">
+            Certified professional barber specializing in fades, skin fades, and beard design. Experience the art of precision cutting.
+        </p>
+        <a href="#booking" class="inline-block bg-primary hover:bg-primary/90 text-[#191918] px-10 py-5 rounded-lg text-lg font-bold tracking-wide transition-transform hover:scale-105 uppercase shadow-xl">
+            BOOK ONLINE NOW
+        </a>
+    </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="bg-stone-beige dark:bg-zinc-900/50 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-center gap-5 p-6 bg-background-light dark:bg-background-dark rounded-xl border border-white/20 shadow-sm">
+                <div class="bg-primary/20 p-4 rounded-full">
+                    <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest font-bold opacity-60">Certified</p>
+                    <p class="text-2xl font-black font-serif">Professional</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-5 p-6 bg-background-light dark:bg-background-dark rounded-xl border border-white/20 shadow-sm">
+                <div class="bg-primary/20 p-4 rounded-full">
+                    <span class="material-symbols-outlined text-primary text-3xl">grade</span>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest font-bold opacity-60">Quality</p>
+                    <p class="text-2xl font-black font-serif">Guaranteed</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-5 p-6 bg-background-light dark:bg-background-dark rounded-xl border border-white/20 shadow-sm">
+                <div class="bg-primary/20 p-4 rounded-full">
+                    <span class="material-symbols-outlined text-primary text-3xl">chat</span>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest font-bold opacity-60">Contact</p>
+                    <p class="text-2xl font-black font-serif">DM or WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us Section -->
+<section class="py-24 bg-background-light dark:bg-background-dark">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row gap-16 items-center">
+        <div class="flex-1">
+            <h2 class="font-serif text-4xl md:text-5xl font-black mb-8">Why Choose SMR Barber?</h2>
+            <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-lg">Certified Professional</h4>
+                        <p class="opacity-70">Graduate of Canada School of Barbering with advanced training in modern techniques.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-lg">Fade Specialist</h4>
+                        <p class="opacity-70">Expert in all fade variations - from classic tapers to modern skin fades.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-lg">Beard Design Expert</h4>
+                        <p class="opacity-70">Precision beard sculpting and design to complement your unique style.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-lg">Convenient Booking</h4>
+                        <p class="opacity-70">Easy online scheduling or reach out via DM or WhatsApp for appointments.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                    <div>
+                        <h4 class="font-bold text-lg">Attention to Detail</h4>
+                        <p class="opacity-70">Every cut is crafted with precision and care to ensure you leave looking sharp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex-1 w-full h-[500px] rounded-2xl overflow-hidden shadow-2xl relative">
+            <div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+            <img alt="Professional barber tools and equipment" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx7kyi57GBu7L-sg04CyHrTDG6QJwX7n_-EdyQJ76VdzTOH61Dtoif5khrlc2xOTGMeBN_RO-f-73SMkga8LLSg8912dcbhAH5ncM4XCmI7Lmb_wJx2g9YiT3mWbDId5PbpMLuA6yTZtdXxmQS_vRHYPBe3_vW-rnAmxuVlKI3fH1Mxp3zHB-_K3e5dI8XctCJOoC6GhjgKoIKLwczJTkyXzSeaW1Rg3kZPS3uTFFaYtnIoebWNQ-IyvhLDONQTM4SutoatvceEG0q"/>
+        </div>
+    </div>
+</section>
+
+<!-- About the Barber -->
+<section class="grid grid-cols-1 md:grid-cols-2" id="about">
+    <div class="h-[600px] w-full">
+        <img alt="SMR Barber - Canada School of Barbering Certificate" class="w-full h-full object-cover" src="https://ik.imagekit.io/puuz06/95cb2261-219f-436a-99c7-5798cf421119.png"/>
+    </div>
+    <div class="bg-stone-beige dark:bg-[#2a2a28] p-12 md:p-24 flex flex-col justify-center">
+        <span class="text-primary font-bold tracking-widest text-sm uppercase mb-4">Professional Excellence</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-black mb-8">Certified Master Barber</h2>
+        <p class="text-lg leading-relaxed opacity-80 mb-8">
+            Professionally trained and certified by the prestigious Canada School of Barbering, our master barber brings expert-level skill and dedication to every client. Specializing in modern fades, precision cuts, and artistic beard design.
+        </p>
+        <p class="text-lg leading-relaxed opacity-80 mb-10">
+            At SMR Barber, every service is more than just a haircut—it's a personalized grooming experience tailored to enhance your individual style and confidence. Located in Semir, we're committed to delivering excellence with every visit.
+        </p>
+        <div class="flex gap-4">
+            <a href="https://instagram.com/smrbarber366" target="_blank" class="border-2 border-[#191918] dark:border-white px-8 py-3 font-bold hover:bg-[#191918] hover:text-white dark:hover:bg-white dark:hover:text-[#191918] transition-all inline-flex items-center gap-2">
+                <span>FOLLOW ON INSTAGRAM</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="py-24 bg-background-light dark:bg-background-dark" id="services">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-black mb-4">Our Services</h2>
+            <div class="h-1.5 w-24 bg-primary mx-auto"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            
+            <!-- Fade Haircuts -->
+            <div class="group relative h-[400px] rounded-2xl overflow-hidden flex items-end p-10 cursor-pointer">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkE-7U0i7McURXg2NOmvo2vvIt0ep6955_ObcOHyWx_lhlv-DqFzvGFDD8phrB7snGGCRybppwGQdYvfD27m2rAUQfg0HkcDeQsQ5-9LXcacTujFKL3aE17J4Ndw2XFwn2K0mw0yRniOg_rpno1a5wfX72yWePLHE1K70lpyUR0ScDsW08EnQAHuRdeyc-jy7jPUPwxvz-es8RrA1qfeOZn-58tNGZbD1KvW3skvxj0IVYbovo2H_RRBp-sV3963Rch5gAv2134Fq_');"></div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-serif text-4xl font-bold mb-4">Fade</h3>
+                    <p class="text-white/80 text-lg mb-6">Classic and modern fade cuts tailored to your style preferences.</p>
+                    <ul class="space-y-2 mb-8 hidden group-hover:block transition-all duration-300">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> Low Fade</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> Mid Fade</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> High Fade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Skin Fade -->
+            <div class="group relative h-[400px] rounded-2xl overflow-hidden flex items-end p-10 cursor-pointer">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-700" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://lh3.googleusercontent.com/aida-public/AB6AXuC1-oZigYj-S9k1EfthADER3XBSMMnhHiMDkXVZ-3bSStnH5pH28SxlnUmhhnZ0XreIpst5usqgeYqXEELmvOvTJsbUF0JsmpkzxTpQDbCxYy0ez6YI2YO2mNiBaNnXesUhythE4KKqK-sRasGP-dpdDNrIix3zO1x9BPk7rJ1mqbJgiemHn3Isp3LS0hz6sdJiT0GR5uHuqxzQ_5MMW_nGFIwkajqp4ENdL9M6imxFeIGB-1WG5pK2hPdk5a7zl2y2F7WN8en-E1_x');"></div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-serif text-4xl font-bold mb-4">Skin Fade</h3>
+                    <p class="text-white/80 text-lg mb-6">Ultra-clean skin fades for a sharp, contemporary look.</p>
+                    <ul class="space-y-2 mb-8 hidden group-hover:block transition-all duration-300">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> Bald Fade</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> Drop Fade</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">circle</span> Burst Fade</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Widget Area -->
+<section class="py-24 bg-stone-beige dark:bg-background-dark/50" id="booking">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="font-serif text-4xl font-black mb-6">Book Your Appointment</h2>
+            <p class="opacity-70 mb-4">Select your preferred date and time below</p>
+        </div>
+        
+        <div class="bg-background-light dark:bg-background-dark rounded-2xl shadow-2xl p-6 md:p-10 border border-stone-beige dark:border-white/10">
+            
+            <!-- Calendar -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <button id="prevMonth" class="p-2 hover:bg-stone-beige dark:hover:bg-white/10 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <h3 id="currentMonth" class="font-serif text-2xl font-bold"></h3>
+                    <button id="nextMonth" class="p-2 hover:bg-stone-beige dark:hover:bg-white/10 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2 mb-4">
+                    <div class="text-center font-bold text-sm opacity-60">Sun</div>
+                    <div class="text-center font-bold text-sm opacity-60">Mon</div>
+                    <div class="text-center font-bold text-sm opacity-60">Tue</div>
+                    <div class="text-center font-bold text-sm opacity-60">Wed</div>
+                    <div class="text-center font-bold text-sm opacity-60">Thu</div>
+                    <div class="text-center font-bold text-sm opacity-60">Fri</div>
+                    <div class="text-center font-bold text-sm opacity-60">Sat</div>
+                </div>
+                
+                <div id="calendarDays" class="grid grid-cols-7 gap-2"></div>
+            </div>
+            
+            <!-- Time Slots -->
+            <div id="timeSlots" class="hidden">
+                <h4 class="font-bold text-xl mb-4">Available Times for <span id="selectedDate"></span></h4>
+                <div id="timeSlotGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"></div>
+            </div>
+            
+            <!-- Booking Form -->
+            <div id="bookingForm" class="hidden">
+                <h4 class="font-bold text-xl mb-4">Complete Your Booking</h4>
+                <div class="bg-primary/10 p-4 rounded-lg mb-6">
+                    <p class="font-semibold">📅 <span id="confirmDate"></span></p>
+                    <p class="font-semibold">🕒 <span id="confirmTime"></span></p>
+                </div>
+                
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block font-semibold mb-2">Name</label>
+                        <input type="text" id="clientName" class="w-full px-4 py-3 rounded-lg border border-stone-beige dark:border-white/20 bg-background-light dark:bg-background-dark" placeholder="Your full name">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2">Phone Number</label>
+                        <input type="tel" id="clientPhone" class="w-full px-4 py-3 rounded-lg border border-stone-beige dark:border-white/20 bg-background-light dark:bg-background-dark" placeholder="Your phone number">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2">Service</label>
+                        <select id="serviceType" class="w-full px-4 py-3 rounded-lg border border-stone-beige dark:border-white/20 bg-background-light dark:bg-background-dark">
+                            <option>Fade</option>
+                            <option>Skin Fade</option>
+                            <option>Beard Design</option>
+                            <option>Fade + Beard Design</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2">Notes (Optional)</label>
+                        <textarea id="clientNotes" rows="3" class="w-full px-4 py-3 rounded-lg border border-stone-beige dark:border-white/20 bg-background-light dark:bg-background-dark" placeholder="Any special requests or notes"></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button id="backToTimes" class="flex-1 px-6 py-4 border-2 border-[#191918] dark:border-white font-bold hover:bg-stone-beige dark:hover:bg-white/10 rounded-lg transition-all">
+                        BACK
+                    </button>
+                    <button id="confirmBooking" class="flex-1 px-6 py-4 bg-primary hover:bg-primary/90 text-[#191918] font-bold rounded-lg transition-all uppercase">
+                        CONFIRM BOOKING
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden text-center py-12">
+                <span class="material-symbols-outlined text-primary text-6xl mb-4 inline-block">check_circle</span>
+                <h3 class="font-serif text-3xl font-bold mb-4">Booking Confirmed!</h3>
+                <p class="text-lg opacity-70 mb-6">Your appointment has been scheduled. You'll receive a confirmation via WhatsApp or DM shortly.</p>
+                <button id="bookAnother" class="px-8 py-3 bg-primary hover:bg-primary/90 text-[#191918] font-bold rounded-lg transition-all uppercase">
+                    BOOK ANOTHER
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#191918] text-white pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+            
+            <!-- Brand & Info -->
+            <div class="space-y-6">
+                <h2 class="font-serif text-2xl font-black text-primary">SMR BARBER</h2>
+                <p class="opacity-70 leading-relaxed">
+                    Professional barbering services in Semir. Certified expertise in fades, skin fades, and beard design. Excellence in every cut.
+                </p>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">location_on</span>
+                    <span>Semir | Barber</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">chat</span>
+                    <span>DM or WhatsApp for appointment</span>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-bold text-xl mb-6">Quick Links</h4>
+                <div class="space-y-4 opacity-70">
+                    <div><a href="#services" class="hover:text-primary transition-colors">Our Services</a></div>
+                    <div><a href="#about" class="hover:text-primary transition-colors">About</a></div>
+                    <div><a href="#booking" class="hover:text-primary transition-colors">Book Appointment</a></div>
+                    <div><a href="https://instagram.com/smrbarber366" target="_blank" class="hover:text-primary transition-colors">Instagram</a></div>
+                </div>
+            </div>
+            
+            <!-- Follow Us -->
+            <div>
+                <h4 class="font-bold text-xl mb-6">Follow Us</h4>
+                <p class="opacity-70 mb-4">Stay updated with our latest work and special offers</p>
+                <a href="https://instagram.com/smrbarber366" target="_blank" class="inline-flex items-center gap-2 bg-primary text-[#191918] px-6 py-3 rounded-lg font-bold hover:bg-primary/90 transition-all">
+                    <span>@smrbarber366</span>
+                    <span class="material-symbols-outlined">arrow_outward</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="opacity-50 text-sm">© 2024 SMR Barber. All Rights Reserved.</p>
+            <div class="flex gap-8 text-sm opacity-50">
+                <a class="hover:underline" href="#">Privacy Policy</a>
+                <a class="hover:underline" href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Booking System JavaScript
+const state = {
+    currentMonth: new Date().getMonth(),
+    currentYear: new Date().getFullYear(),
+    selectedDate: null,
+    selectedTime: null
+};
+
+const monthNames = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+
+function renderCalendar() {
+    const firstDay = new Date(state.currentYear, state.currentMonth, 1).getDay();
+    const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+    const today = new Date();
+    
+    document.getElementById('currentMonth').textContent = `${monthNames[state.currentMonth]} ${state.currentYear}`;
+    
+    const calendarDays = document.getElementById('calendarDays');
+    calendarDays.innerHTML = '';
+    
+    // Empty cells for days before month starts
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        calendarDays.appendChild(emptyDay);
+    }
+    
+    // Days of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayDate = new Date(state.currentYear, state.currentMonth, day);
+        const isPast = dayDate < today.setHours(0, 0, 0, 0);
+        
+        const dayEl = document.createElement('button');
+        dayEl.className = `calendar-day p-3 rounded-lg text-center font-semibold ${
+            isPast 
+                ? 'opacity-30 cursor-not-allowed disabled' 
+                : 'hover:bg-primary hover:text-[#191918] transition-colors'
+        }`;
+        dayEl.textContent = day;
+        dayEl.disabled = isPast;
+        
+        if (!isPast) {
+            dayEl.onclick = () => selectDate(day);
+        }
+        
+        calendarDays.appendChild(dayEl);
+    }
+}
+
+function selectDate(day) {
+    state.selectedDate = new Date(state.currentYear, state.currentMonth, day);
+    const dateString = state.selectedDate.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+    
+    document.getElementById('selectedDate').textContent = dateString;
+    document.getElementById('timeSlots').classList.remove('hidden');
+    document.getElementById('bookingForm').classList.add('hidden');
+    
+    renderTimeSlots();
+}
+
+function renderTimeSlots() {
+    const times = [
+        '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
+        '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
+        '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM'
+    ];
+    
+    const grid = document.getElementById('timeSlotGrid');
+    grid.innerHTML = '';
+    
+    times.forEach(time => {
+        const isBooked = Math.random() > 0.7; // Simulate some booked slots
+        
+        const slot = document.createElement('button');
+        slot.className = `time-slot p-4 rounded-lg font-semibold transition-all ${
+            isBooked 
+                ? 'bg-red-100 dark:bg-red-900/20 text-red-600 cursor-not-allowed booked' 
+                : 'bg-stone-beige dark:bg-white/10 hover:bg-primary hover:text-[#191918] hover:shadow-lg'
+        }`;
+        slot.textContent = time;
+        slot.disabled = isBooked;
+        
+        if (!isBooked) {
+            slot.onclick = () => selectTime(time);
+        }
+        
+        grid.appendChild(slot);
+    });
+}
+
+function selectTime(time) {
+    state.selectedTime = time;
+    
+    const dateString = state.selectedDate.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        month: 'long', 
+        day: 'numeric',
+        year: 'numeric'
+    });
+    
+    document.getElementById('confirmDate').textContent = dateString;
+    document.getElementById('confirmTime').textContent = time;
+    
+    document.getElementById('timeSlots').classList.add('hidden');
+    document.getElementById('bookingForm').classList.remove('hidden');
+}
+
+document.getElementById('prevMonth').onclick = () => {
+    state.currentMonth--;
+    if (state.currentMonth < 0) {
+        state.currentMonth = 11;
+        state.currentYear--;
+    }
+    renderCalendar();
+};
+
+document.getElementById('nextMonth').onclick = () => {
+    state.currentMonth++;
+    if (state.currentMonth > 11) {
+        state.currentMonth = 0;
+        state.currentYear++;
+    }
+    renderCalendar();
+};
+
+document.getElementById('backToTimes').onclick = () => {
+    document.getElementById('bookingForm').classList.add('hidden');
+    document.getElementById('timeSlots').classList.remove('hidden');
+};
+
+document.getElementById('confirmBooking').onclick = () => {
+    const name = document.getElementById('clientName').value;
+    const phone = document.getElementById('clientPhone').value;
+    
+    if (!name || !phone) {
+        alert('Please fill in your name and phone number');
+        return;
+    }
+    
+    // Here you would normally send this to your backend/booking system
+    console.log('Booking:', {
+        date: state.selectedDate,
+        time: state.selectedTime,
+        name,
+        phone,
+        service: document.getElementById('serviceType').value,
+        notes: document.getElementById('clientNotes').value
+    });
+    
+    document.getElementById('bookingForm').classList.add('hidden');
+    document.getElementById('successMessage').classList.remove('hidden');
+};
+
+document.getElementById('bookAnother').onclick = () => {
+    document.getElementById('successMessage').classList.add('hidden');
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('clientNotes').value = '';
+    renderCalendar();
+};
+
+// Initialize calendar
+renderCalendar();
+</script>
+
+</body>
+</html>
